@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ongoing × Church Tech Expo — Guia de Apoio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d0a;
+    --bg-2: #111511;
+    --surface: #161b16;
+    --surface-2: #1d231d;
+    --line: #2a322a;
+    --green: #4ade80;
+    --green-deep: #22c55e;
+    --green-soft: rgba(74, 222, 128, 0.12);
+    --text: #e8efe8;
+    --text-dim: #98a598;
+    --text-faint: #5d695d;
+    --accent: #4ade80;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(74, 222, 128, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(74, 222, 128, 0.06) 0%, transparent 40%);
+  }
+
+  ::selection { background: var(--green); color: var(--bg); }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0 60px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(74, 222, 128, 0.15) 0%, transparent 70%);
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: var(--green-soft);
+    border: 1px solid var(--green);
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--green);
+    margin-bottom: 32px;
+  }
+
+  .badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-size: clamp(48px, 8vw, 112px);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+  }
+
+  h1 .accent {
+    color: var(--green);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: clamp(18px, 2vw, 22px);
+    color: var(--text-dim);
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+
+  .event-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    max-width: 800px;
+  }
+
+  .info-card {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .info-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+  }
+
+  .info-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-faint);
+    margin-bottom: 8px;
+  }
+
+  .info-value {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .info-value .small { font-size: 14px; color: var(--text-dim); }
+
+  /* ============ NAV ============ */
+  .quick-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 13, 10, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+  }
+
+  .quick-nav-inner {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .quick-nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-link {
+    padding: 8px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .nav-link:hover {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* ============ SECTIONS ============ */
+  section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+
+  .section-header { margin-bottom: 48px; }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--green);
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 720px;
+  }
+
+  /* ============ MISSION ============ */
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .mission-card {
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .mission-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+  }
+
+  .mission-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--green);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s ease;
+  }
+
+  .mission-card:hover::before { transform: scaleY(1); }
+
+  .mission-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .mission-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .mission-desc {
+    color: var(--text-dim);
+    font-size: 15px;
+  }
+
+  /* ============ PITCH BOX ============ */
+  .pitch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .pitch-card {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+  }
+
+  .pitch-card.highlight {
+    border-color: var(--green);
+    background: linear-gradient(135deg, rgba(74, 222, 128, 0.08) 0%, rgba(74, 222, 128, 0.02) 100%);
+  }
+
+  .pitch-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--green-soft);
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  .pitch-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .pitch-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 16px;
+  }
+
+  .pitch-text {
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ============ ROTEIRO ============ */
+  .roteiro-timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .roteiro-timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--green), var(--line));
+  }
+
+  .roteiro-step {
+    position: relative;
+    margin-bottom: 40px;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .roteiro-step:hover {
+    border-color: var(--green);
+    transform: translateX(8px);
+  }
+
+  .roteiro-step::before {
+    content: '';
+    position: absolute;
+    left: -34px;
+    top: 32px;
+    width: 16px;
+    height: 16px;
+    background: var(--green);
+    border: 4px solid var(--bg);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--green);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 4px 10px;
+    background: var(--green-soft);
+    color: var(--green);
+    border-radius: 6px;
+    letter-spacing: 0.1em;
+  }
+
+  .step-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .step-duration {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-left: auto;
+  }
+
+  .step-script {
+    background: var(--bg-2);
+    border-left: 3px solid var(--green);
+    padding: 20px 24px;
+    margin: 16px 0;
+    border-radius: 4px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .step-script::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 16px;
+    font-size: 64px;
+    color: var(--green);
+    opacity: 0.3;
+    font-family: serif;
+  }
+
+  .step-tip {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px;
+    background: var(--green-soft);
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .step-tip-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--green);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .step-bullets {
+    list-style: none;
+    margin-top: 12px;
+  }
+
+  .step-bullets li {
+    padding: 10px 0;
+    color: var(--text-dim);
+    position: relative;
+    padding-left: 28px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .step-bullets li:last-child { border-bottom: none; }
+
+  .step-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: bold;
+  }
+
+  /* ============ CHEAT SHEET ============ */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .cheat-card {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .cheat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .cheat-text {
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ============ DO / DONT ============ */
+  .dodont-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .dodont-col {
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+  }
+
+  .dodont-col.do {
+    background: rgba(74, 222, 128, 0.05);
+    border-color: var(--green);
+  }
+
+  .dodont-col.dont {
+    background: rgba(239, 68, 68, 0.05);
+    border-color: rgba(239, 68, 68, 0.5);
+  }
+
+  .dodont-title {
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .do .dodont-title { color: var(--green); }
+  .dont .dodont-title { color: #ef4444; }
+
+  .dodont-list {
+    list-style: none;
+  }
+
+  .dodont-list li {
+    padding: 12px 0;
+    color: var(--text-dim);
+    border-bottom: 1px dashed var(--line);
+    padding-left: 28px;
+    position: relative;
+  }
+
+  .dodont-list li:last-child { border-bottom: none; }
+
+  .do .dodont-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: bold;
+  }
+
+  .dont .dodont-list li::before {
+    content: '✕';
+    position: absolute;
+    left: 0;
+    color: #ef4444;
+    font-weight: bold;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    padding: 60px 0;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .footer-tagline {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .footer-tagline .accent { color: var(--green); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    section { padding: 56px 0; }
+    .hero { padding: 56px 0 40px; min-height: auto; }
+    h1 { font-size: 48px; }
+    .roteiro-timeline { padding-left: 28px; }
+    .roteiro-step::before { left: -22px; }
+    .step-duration { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container hero-content">
+    <div class="badge">Guia interno · Time Ongoing</div>
+    <h1>
+      Church Tech Expo<br>
+      <span class="accent">+ Ongoing.</span>
+    </h1>
+    <p class="hero-sub">
+      Sua bússola para os dias 27 e 28 de maio. Convide, agende, receba — e transforme o evento em conexões reais com sua carteira.
+    </p>
+
+    <div class="event-info">
+      <div class="info-card">
+        <div class="info-label">Quando</div>
+        <div class="info-value">27 & 28<span class="small"> · maio</span></div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Onde</div>
+        <div class="info-value">SP <span class="small">· presencial</span></div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Investimento</div>
+        <div class="info-value">Gratuito</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Foco da carteira</div>
+        <div class="info-value">Igrejas SP</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ QUICK NAV ============ -->
+<nav class="quick-nav">
+  <div class="container quick-nav-inner">
+    <a href="#missao" class="nav-link">Nossa missão</a>
+    <a href="#discurso" class="nav-link">Discurso InChurch</a>
+    <a href="#roteiro" class="nav-link">Roteiro presencial</a>
+    <a href="#cheat" class="nav-link">Frases-chave</a>
+    <a href="#dodont" class="nav-link">Do's & Don'ts</a>
+  </div>
+</nav>
+
+<!-- ============ MISSÃO ============ -->
+<section id="missao">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">01 — MISSÃO</div>
+      <h2>O que esperamos<br>de você nesses 2 dias.</h2>
+      <p class="section-desc">Três objetivos. Nada mais, nada menos. Cada conversa precisa estar a serviço de pelo menos um deles.</p>
+    </div>
+
+    <div class="mission-grid">
+      <div class="mission-card">
+        <div class="mission-num">01</div>
+        <div class="mission-title">Convidar com intenção</div>
+        <div class="mission-desc">Mapeie sua carteira, priorize igrejas de SP e região, e convide pessoalmente — nada de mensagem em massa. Convite frio não funciona.</div>
+      </div>
+      <div class="mission-card">
+        <div class="mission-num">02</div>
+        <div class="mission-title">Agendar encontros estratégicos</div>
+        <div class="mission-desc">Reserve blocos na sua agenda durante o evento e proponha horários específicos. Encontro marcado é encontro que acontece.</div>
+      </div>
+      <div class="mission-card">
+        <div class="mission-num">03</div>
+        <div class="mission-title">Entregar o presente</div>
+        <div class="mission-desc">Todo cliente que nos visitar recebe um mimo exclusivo. Use isso no convite e na hora de receber — é gesto de carinho, não brinde corporativo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DISCURSO INCHURCH ============ -->
+<section id="discurso">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">02 — DISCURSO</div>
+      <h2>A InChurch que<br>vamos apresentar.</h2>
+      <p class="section-desc">Antes de qualquer conversa no evento, esses três pilares precisam estar na ponta da língua. É o que diferencia a InChurch de um software qualquer.</p>
+    </div>
+
+    <div class="pitch-grid">
+      <div class="pitch-card highlight">
+        <div class="pitch-icon">01</div>
+        <div class="pitch-subtitle">Pilar 1</div>
+        <div class="pitch-title">Ecossistema, não ferramenta</div>
+        <p class="pitch-text">
+          A InChurch não é só um software — é um ecossistema completo pensado para a igreja. Aplicativo, gestão, conteúdo, dados, pedagogia, relacionamento. Tudo conversa, tudo cresce junto com a igreja. O cliente não compra um produto isolado; entra num ambiente que se expande conforme o ministério se expande.
+        </p>
+      </div>
+
+      <div class="pitch-card highlight">
+        <div class="pitch-icon">02</div>
+        <div class="pitch-subtitle">Pilar 2</div>
+        <div class="pitch-title">API aberta</div>
+        <p class="pitch-text">
+          A InChurch tem API aberta — ou seja, conversa com qualquer sistema que a igreja já usa ou venha a usar. Sem aprisionamento, sem retrabalho, sem "ou nós ou eles". É liberdade técnica para o time da igreja construir o que precisar, do jeito que precisar. Esse é um diferencial gigante e poucos players têm.
+        </p>
+      </div>
+
+      <div class="pitch-card highlight">
+        <div class="pitch-icon">03</div>
+        <div class="pitch-subtitle">Pilar 3 · Novidade</div>
+        <div class="pitch-title">Na Prática — novo portal pedagógico</div>
+        <p class="pitch-text">
+          Acabou de chegar: o <strong>Na Prática</strong>, novo portal pedagógico da InChurch. Não é só um repositório de aulas — é uma trilha pensada para capacitar líderes, equipes e voluntários com conteúdo que realmente se aplica à rotina da igreja. Esse é o trunfo da conversa: muitos clientes ainda não sabem que isso existe.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROTEIRO PRESENCIAL ============ -->
+<section id="roteiro">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">03 — ROTEIRO PRESENCIAL</div>
+      <h2>Como abordar<br>seu cliente no evento.</h2>
+      <p class="section-desc">Roteiro completo da chegada à despedida. Use como guia, não como script engessado — adapte ao perfil de cada cliente.</p>
+    </div>
+
+    <div class="roteiro-timeline">
+
+      <!-- STEP 1 -->
+      <div class="roteiro-step">
+        <div class="step-header">
+          <span class="step-num">01</span>
+          <span class="step-title">Recepção calorosa</span>
+          <span class="step-duration">~ 1 min</span>
+        </div>
+        <p style="color: var(--text-dim); margin-bottom: 12px;">
+          Tire o foco do "negócio" nos primeiros segundos. Olho no olho, sorriso, chame pelo nome. Lembre-se: vocês têm uma relação, não é uma cold call.
+        </p>
+        <div class="step-script">
+          [Nome], que alegria te ver aqui! Obrigado por separar tempo para vir — sei que sua agenda é cheia. Como está sendo o evento para você até agora?
+        </div>
+        <div class="step-tip">
+          <span class="step-tip-label">Dica</span>
+          <span>Se for o primeiro encontro presencial após muito tempo de contato remoto, comente isso. Humaniza na hora.</span>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="roteiro-step">
+        <div class="step-header">
+          <span class="step-num">02</span>
+          <span class="step-title">Entregar o presente</span>
+          <span class="step-duration">~ 1 min</span>
+        </div>
+        <p style="color: var(--text-dim); margin-bottom: 12px;">
+          Faça isso logo no começo, não no final. Quando se entrega cedo, o cliente fica mais aberto para a conversa que vem depois. E entregue com palavra — não jogue na mão.
+        </p>
+        <div class="step-script">
+          Antes de qualquer coisa: separamos algo especial para você. Não é brinde de evento — é nosso jeito de dizer obrigado por caminhar com a gente. Espero que goste.
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="roteiro-step">
+        <div class="step-header">
+          <span class="step-num">03</span>
+          <span class="step-title">Escuta ativa — entender o momento da igreja</span>
+          <span class="step-duration">~ 5-7 min</span>
+        </div>
+        <p style="color: var(--text-dim); margin-bottom: 12px;">
+          Antes de falar de InChurch, ouça. O que está pegando? O que está dando certo? Essa parte vale ouro — e é onde você descobre o gancho perfeito para os próximos passos.
+        </p>
+        <ul class="step-bullets">
+          <li>Como está o uso da plataforma nos últimos meses?</li>
+          <li>O que está no radar da igreja para os próximos 6 meses?</li>
+          <li>Quais áreas estão crescendo? Quais estão com dor?</li>
+          <li>O que a equipe precisa para ir além?</li>
+        </ul>
+        <div class="step-tip">
+          <span class="step-tip-label">Atenção</span>
+          <span>Não interrompa. Anote mentalmente (ou no celular discretamente). O que ele disser aqui é a sua munição para os próximos passos.</span>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="roteiro-step">
+        <div class="step-header">
+          <span class="step-num">04</span>
+          <span class="step-title">Posicionar: ecossistema InChurch</span>
+          <span class="step-duration">~ 3 min</span>
+        </div>
+        <p style="color: var(--text-dim); margin-bottom: 12px;">
+          Agora sim. Conecte a dor/desejo do cliente ao primeiro pilar: a InChurch é ecossistema, não ferramenta isolada.
+        </p>
+        <div class="step-script">
+          [Nome], pelo que você está me contando, faz muito sentido a gente olhar para isso de uma forma mais ampla. A InChurch hoje não é um software — é um ecossistema. Tudo que sua igreja usa conversa entre si: app, gestão, conteúdo, dados, pedagogia. Quando uma frente avança, as outras vêm junto. Não é módulo solto, é um caminho integrado.
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="roteiro-step">
+        <div class="step-header">
+          <span class="step-num">05</span>
+          <span class="step-title">Reforçar diferencial: API aberta</span>
+          <span class="step-duration">~ 2 min</span>
+        </div>
+        <p style="color: var(--text-dim); margin-bottom: 12px;">
+          Esse ponto pega ouvido de quem tem time técnico — e tranquiliza quem teme aprisionamento. Não deixe de mencionar mesmo que o cliente não pareça "técnico"; é argumento de confiança.
+        </p>
+        <div class="step-script">
+          E tem uma coisa importante: nossa API é aberta. Isso quer dizer que a InChurch conversa com qualquer sistema que sua igreja já usa, ou que venha a usar. A gente acredita que liberdade técnica é parte do respeito. Não tem aprisionamento, não tem retrabalho — você expande no seu ritmo, do seu jeito.
+        </div>
+        <div class="step-tip">
+          <span class="step-tip-label">Por quê</span>
+          <span>Muitos concorrentes prendem o cliente em ambientes fechados. Esse é um diferencial competitivo real — use sem medo.</span>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="roteiro-step">
+        <div class="step-header">
+          <span class="step-num">06</span>
+          <span class="step-title">Apresentar a novidade: Na Prática</span>
+          <span class="step-duration">~ 3 min</span>
+        </div>
+        <p style="color: var(--text-dim); margin-bottom: 12px;">
+          Esse é o gancho de novidade. Trate como um lançamento que você está antecipando para ele. Cause curiosidade.
+        </p>
+        <div class="step-script">
+          E olha, tem uma coisa nova que eu queria muito te mostrar: o <strong>Na Prática</strong>, nosso novo portal pedagógico. Não é repositório de aula — é uma trilha pensada para capacitar líderes, equipes e voluntários com conteúdo aplicável à rotina da igreja. Sabe aquela formação contínua que toda igreja precisa e quase nenhuma consegue estruturar? É exatamente isso.
+        </div>
+        <ul class="step-bullets">
+          <li>Como o Na Prática se conecta com o time atual da igreja</li>
+          <li>Quais áreas (liderança, voluntariado, células, jovens) podem usar primeiro</li>
+          <li>Demonstre se possível — ou ofereça uma demo dedicada pós-evento</li>
+        </ul>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="roteiro-step">
+        <div class="step-header">
+          <span class="step-num">07</span>
+          <span class="step-title">Fechar com próximo passo concreto</span>
+          <span class="step-duration">~ 2 min</span>
+        </div>
+        <p style="color: var(--text-dim); margin-bottom: 12px;">
+          Conversa boa que termina no "vamos conversando" morre na segunda-feira. Saia do evento com data, horário e tema marcados.
+        </p>
+        <div class="step-script">
+          [Nome], adorei essa troca. Pelo que conversamos, faz total sentido a gente marcar uma conversa dedicada — proponho [DATA/SEMANA ESPECÍFICA] para a gente destrinchar [TEMA ESPECÍFICO]. Travo na minha agenda agora e te mando o convite hoje ainda. Pode ser?
+        </div>
+        <div class="step-tip">
+          <span class="step-tip-label">Regra</span>
+          <span>Não saia do evento sem: 1) data marcada, 2) tema definido, 3) confirmação verbal explícita. Tudo o que ficar para depois, fica para nunca.</span>
+        </div>
+      </div>
+
+      <!-- STEP 8 -->
+      <div class="roteiro-step">
+        <div class="step-header">
+          <span class="step-num">08</span>
+          <span class="step-title">Despedida e registro</span>
+          <span class="step-duration">~ 1 min + pós</span>
+        </div>
+        <p style="color: var(--text-dim); margin-bottom: 12px;">
+          Despeça com gratidão genuína. E, antes de chamar o próximo cliente, sente, respire e registre.
+        </p>
+        <div class="step-script">
+          Foi muito bom te ver aqui. Aproveita o restante do evento — e até [DATA DO PRÓXIMO ENCONTRO]!
+        </div>
+        <ul class="step-bullets">
+          <li>Registre no <strong>HubSpot</strong>: o que o cliente contou, dores, oportunidades</li>
+          <li>Crie a tarefa/atividade do próximo passo combinado (data, tema, formato)</li>
+          <li>Mande o convite de calendário ainda durante o evento</li>
+          <li>Foto rápida (se fizer sentido com o cliente) para o pós-evento</li>
+          <li><strong>Atenção:</strong> se a igreja não for da sua carteira, faça o handoff com o CS responsável (veja passo 9)</li>
+        </ul>
+      </div>
+
+      <!-- STEP 9 -->
+      <div class="roteiro-step">
+        <div class="step-header">
+          <span class="step-num">09</span>
+          <span class="step-title">Igreja não é da sua carteira? Faça o handoff.</span>
+          <span class="step-duration">mesmo dia</span>
+        </div>
+        <p style="color: var(--text-dim); margin-bottom: 12px;">
+          Atendeu uma igreja que não é sua? Ótimo — receba bem do mesmo jeito. Mas a continuidade <strong>obrigatoriamente</strong> passa pelo CS responsável pela conta. Nada de pegar para si o que é do colega.
+        </p>
+        <div class="step-script">
+          [Nome], que bom te ver aqui! Quem cuida da [IGREJA] no nosso time é o(a) [NOME DO CS RESPONSÁVEL] — vou alinhar com ele(a) ainda hoje para dar continuidade ao que conversamos. Você pode esperar contato nos próximos dias.
+        </div>
+        <ul class="step-bullets">
+          <li>Identifique no HubSpot quem é o CS responsável pela conta antes de prometer próximos passos</li>
+          <li>Registre a conversa no HubSpot na conta da igreja, com todos os pontos levantados</li>
+          <li>Acione o CS responsável <strong>no mesmo dia</strong> (WhatsApp/Slack) com resumo da conversa e contexto</li>
+          <li>Combine com o colega quem dará o próximo passo e em qual prazo</li>
+          <li>Se possível, apresente o cliente ao CS responsável presencialmente ainda no evento</li>
+        </ul>
+        <div class="step-tip">
+          <span class="step-tip-label">Regra de ouro</span>
+          <span>Não marque encontros nem prometa entregas em nome de carteira que não é sua. O cliente precisa sentir que o time é integrado — não que está sendo "passado adiante".</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHEAT SHEET ============ -->
+<section id="cheat">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">04 — CHEAT SHEET</div>
+      <h2>Frases-chave<br>para ter na manga.</h2>
+      <p class="section-desc">Quando travar, puxe daqui. Use no tom da conversa — sem decorar.</p>
+    </div>
+
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <div class="cheat-label">Sobre ecossistema</div>
+        <div class="cheat-text">"A InChurch não é um software, é um ecossistema. Tudo conversa, tudo cresce junto com a igreja."</div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-label">Sobre API aberta</div>
+        <div class="cheat-text">"Nossa API é aberta. A InChurch conversa com o que sua igreja já usa — sem aprisionamento."</div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-label">Sobre Na Prática</div>
+        <div class="cheat-text">"O Na Prática é nosso novo portal pedagógico. Capacita líderes, equipes e voluntários com conteúdo que se aplica de verdade."</div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-label">Para abrir conversa</div>
+        <div class="cheat-text">"O que está no radar da igreja para os próximos 6 meses?"</div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-label">Para fechar encontro</div>
+        <div class="cheat-text">"Travo na minha agenda agora — te mando o convite hoje ainda. Pode ser?"</div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-label">Sobre o presente</div>
+        <div class="cheat-text">"Não é brinde de evento. É nosso jeito de dizer obrigado por caminhar com a gente."</div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-label">Quando a igreja não é sua</div>
+        <div class="cheat-text">"Quem cuida da [IGREJA] no nosso time é o(a) [CS RESPONSÁVEL] — vou alinhar com ele(a) ainda hoje para dar continuidade."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DO'S & DON'TS ============ -->
+<section id="dodont">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">05 — POSTURA</div>
+      <h2>O que fazer.<br>O que não fazer.</h2>
+      <p class="section-desc">A diferença entre um encontro memorável e um aperto de mão esquecido está nos detalhes.</p>
+    </div>
+
+    <div class="dodont-grid">
+      <div class="dodont-col do">
+        <div class="dodont-title">▲ Faça</div>
+        <ul class="dodont-list">
+          <li>Chame o cliente pelo nome o tempo todo</li>
+          <li>Ouça mais do que fale na primeira metade da conversa</li>
+          <li>Entregue o presente logo no início</li>
+          <li>Conecte o discurso da InChurch à dor real que ele te contar</li>
+          <li>Saia do evento com próximo passo concreto e datado</li>
+          <li>Registre tudo no <strong>HubSpot</strong> ainda no mesmo dia</li>
+          <li>Trate cada conversa como única — adapte o tom ao perfil</li>
+          <li>Apresente o Na Prática como novidade exclusiva para ele</li>
+          <li>Se a igreja não for sua carteira, acione o CS responsável no mesmo dia</li>
+        </ul>
+      </div>
+
+      <div class="dodont-col dont">
+        <div class="dodont-title">▼ Evite</div>
+        <ul class="dodont-list">
+          <li>Começar pelo pitch — começa pela pessoa</li>
+          <li>Decorar o script e recitar igual robô</li>
+          <li>Falar de funcionalidades soltas sem contexto</li>
+          <li>Tratar o presente como brinde corporativo qualquer</li>
+          <li>Fechar a conversa com "depois a gente fala"</li>
+          <li>Esquecer de mencionar API aberta e Na Prática</li>
+          <li>Pegar muitos clientes ao mesmo tempo no estande</li>
+          <li>Deixar o registro no HubSpot para a semana seguinte</li>
+          <li>Marcar encontros ou prometer entregas em carteira que não é sua</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-tagline">
+      Servindo <span class="accent">quem serve.</span>
+    </div>
+    <div class="footer-text">Time Ongoing · Church Tech Expo · 27 & 28 maio</div>
+  </div>
+</footer>
+
+</body>
+</html>
